@@ -1,0 +1,634 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mizora - Pesan Makanan Online Segar & Lezat</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        mizora: {
+                            green: '#10b981',      /* Hijau segar utama (Emerald 500) */
+                            greenDark: '#047857',  /* Hijau tua (Emerald 700) */
+                            greenLight: '#ecfdf5', /* Hijau pastel sangat muda */
+                            pink: '#ec4899',       /* Merah muda cerah aksen (Pink 500) */
+                            pinkDark: '#be185d',   /* Merah muda tua (Pink 700) */
+                            pinkLight: '#fdf2f8',  /* Merah muda pastel lembut */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ec4899;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased selection:bg-mizora-pinkLight selection:text-mizora-pinkDark">
+
+    <!-- Navbar / Navigasi Utama -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Mizora -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-mizora-green to-mizora-greenDark flex items-center justify-center text-white shadow-md shadow-emerald-200 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-leaf text-lg"></i>
+                    </div>
+                    <span class="font-display font-extrabold text-2xl tracking-tight text-gray-900">
+                        Mi<span class="text-mizora-green">zo</span><span class="text-mizora-pink">ra</span>
+                    </span>
+                </a>
+
+                <!-- Link Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-gray-600">
+                    <a href="#beranda" class="hover:text-mizora-green transition-colors">Beranda</a>
+                    <a href="#menu" class="hover:text-mizora-green transition-colors">Menu Pilihan</a>
+                    <a href="#promo" class="hover:text-mizora-pink transition-colors">Promo Spesial</a>
+                    <a href="#tentang" class="hover:text-mizora-green transition-colors">Tentang Kami</a>
+                </nav>
+
+                <!-- Tombol Aksi (Keranjang) -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-mizora-pinkLight hover:bg-pink-100 text-mizora-pinkDark px-4 py-2.5 rounded-full font-semibold text-sm transition-all border border-pink-200">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cart-badge" class="bg-mizora-pink text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-mizora-greenLight via-white to-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Dekorasi Latar Belakang -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-mizora-pinkLight/70 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-emerald-100/60 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Teks Hero -->
+                <div class="text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mizora-pinkLight border border-pink-200 text-mizora-pinkDark text-xs font-bold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-mizora-pink animate-pulse"></span>
+                        Pesan Makanan Cepat & Segar
+                    </div>
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-gray-900 leading-tight">
+                        Nikmati Hidangan <span class="text-mizora-green">Sehat</span> & <span class="text-mizora-pink">Lezat</span> di Rumahmu
+                    </h1>
+                    <p class="text-gray-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Mizora menghadirkan ribuan pilihan makanan favorit dari bahan segar berkualitas. Dikirim hangat langsung ke depan pintu Anda dalam hitungan menit.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-mizora-green hover:bg-mizora-greenDark text-white font-bold shadow-lg shadow-emerald-200 transition-all hover:-translate-y-0.5 text-center">
+                            Pesan Sekarang <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#promo" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-mizora-pinkLight text-mizora-pinkDark border-2 border-pink-200 font-bold transition-all text-center">
+                            Lihat Promo Hari Ini
+                        </a>
+                    </div>
+
+                    <!-- Statistik Singkat -->
+                    <div class="flex items-center justify-center lg:justify-start gap-8 pt-6 border-t border-gray-200/70">
+                        <div>
+                            <p class="font-display font-bold text-2xl text-gray-900">15k+</p>
+                            <p class="text-xs text-gray-500">Pelanggan Puas</p>
+                        </div>
+                        <div class="w-px h-8 bg-gray-200"></div>
+                        <div>
+                            <p class="font-display font-bold text-2xl text-mizora-green">25 Menit</p>
+                            <p class="text-xs text-gray-500">Estimasi Antar</p>
+                        </div>
+                        <div class="w-px h-8 bg-gray-200"></div>
+                        <div>
+                            <p class="font-display font-bold text-2xl text-mizora-pink">4.9 <i class="fa-solid fa-star text-sm text-amber-400"></i></p>
+                            <p class="text-xs text-gray-500">Rating Aplikasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gambar Hero -->
+                <div class="relative mx-auto w-full max-w-md lg:max-w-lg">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-square bg-emerald-50">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/600x600/ecfdf5/047857?text=Mizora+Food'" 
+                             alt="Hidangan Segar Mizora" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <!-- Floating Card Promo -->
+                    <div class="absolute -bottom-5 -left-5 bg-white p-4 rounded-2xl shadow-xl border border-pink-100 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-mizora-pinkLight text-mizora-pink flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-percent"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium">Promo Pengguna Baru</p>
+                            <p class="font-display font-bold text-gray-900">Diskon s/d 40%</p>
+                        </div>
+                    </div>
+                    <!-- Floating Card Gratis Ongkir -->
+                    <div class="absolute -top-5 -right-5 bg-white p-3.5 rounded-2xl shadow-xl border border-emerald-100 flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-mizora-greenLight text-mizora-green flex items-center justify-center">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <span class="font-bold text-sm text-gray-800 pr-2">Gratis Ongkir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Menu & Kategori -->
+    <section id="menu" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-mizora-pink font-bold text-sm uppercase tracking-wider">Menu Pilihan</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-gray-900 mt-1">Favorit di Mizora</h2>
+                </div>
+                
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap gap-2" id="category-filters">
+                    <button onclick="filterMenu('semua')" data-cat="semua" class="cat-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-mizora-green text-white shadow-md shadow-emerald-200">
+                        Semua
+                    </button>
+                    <button onclick="filterMenu('makanan')" data-cat="makanan" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-mizora-pinkLight hover:text-mizora-pinkDark">
+                        Makanan Utama
+                    </button>
+                    <button onclick="filterMenu('minuman')" data-cat="minuman" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-mizora-pinkLight hover:text-mizora-pinkDark">
+                        Minuman Segar
+                    </button>
+                    <button onclick="filterMenu('dessert')" data-cat="dessert" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-mizora-pinkLight hover:text-mizora-pinkDark">
+                        Dessert & Snack
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Daftar Produk -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Item menu akan di-render melalui JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner Promo Spesial -->
+    <section id="promo" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-mizora-greenDark via-mizora-green to-emerald-400 p-8 sm:p-12 lg:p-16 text-white shadow-xl">
+            <div class="absolute right-0 bottom-0 opacity-20 pointer-events-none transform translate-x-10 translate-y-10">
+                <i class="fa-solid fa-bowl-food text-[220px]"></i>
+            </div>
+            <div class="relative z-10 max-w-xl space-y-5">
+                <span class="inline-block px-4 py-1 rounded-full bg-mizora-pink text-white text-xs font-bold uppercase tracking-wider shadow">
+                    Voucher Terbatas
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+                    Hemat Rp25.000 untuk Pesanan Pertama Anda!
+                </h2>
+                <p class="text-emerald-50 text-base sm:text-lg">
+                    Gunakan kode promo di bawah ini saat melakukan checkout di keranjang belanja Anda.
+                </p>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                    <div class="bg-white/20 backdrop-blur-sm border border-white/40 px-5 py-3 rounded-xl font-mono font-bold text-lg tracking-widest text-center select-all" id="promo-code">
+                        MIZORA25
+                    </div>
+                    <button onclick="copyPromo()" class="px-6 py-3 rounded-xl bg-mizora-pink hover:bg-mizora-pinkDark text-white font-bold transition-colors shadow-lg flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i> Salin Kode
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Kami (Tentang) -->
+    <section id="tentang" class="py-16 bg-mizora-pinkLight/50 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-mizora-green font-bold text-sm uppercase tracking-wider">Kenapa Mizora?</span>
+                <h2 class="font-display font-bold text-3xl text-gray-900 mt-1">Pelayanan Terbaik untuk Anda</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-emerald-100 text-center hover:shadow-md transition-shadow">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-mizora-greenLight text-mizora-green flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-gray-900 mb-2">Bahan Segar Pilihan</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Kami bermitra langsung dengan pemasok lokal untuk memastikan setiap hidangan selalu segar dan higienis.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-pink-100 text-center hover:shadow-md transition-shadow">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-mizora-pinkLight text-mizora-pink flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-gray-900 mb-2">Pengiriman Super Cepat</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Kurir andalan kami siap mengantarkan makanan dalam kondisi hangat langsung ke lokasi Anda.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-emerald-100 text-center hover:shadow-md transition-shadow">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-mizora-greenLight text-mizora-green flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-gray-900 mb-2">Harga Ramah di Kantong</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Nikmati berbagai promo harian, cashback, dan gratis ongkir tanpa syarat yang rumit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-100">
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-mizora-green flex items-center justify-center text-white">
+                            <i class="fa-solid fa-leaf text-sm"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-gray-900">
+                            Mi<span class="text-mizora-green">zo</span><span class="text-mizora-pink">ra</span>
+                        </span>
+                    </a>
+                    <p class="text-gray-500 text-sm max-w-xs">
+                        Platform pemesanan makanan online terpercaya dengan pilihan menu sehat, segar, dan menggugah selera.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#beranda" class="hover:text-mizora-green">Beranda</a></li>
+                        <li><a href="#menu" class="hover:text-mizora-green">Menu Makanan</a></li>
+                        <li><a href="#promo" class="hover:text-mizora-pink">Promo & Voucher</a></li>
+                        <li><a href="#tentang" class="hover:text-mizora-green">Tentang Kami</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4">Ikuti Kami</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-mizora-greenLight text-mizora-green hover:bg-mizora-green hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-mizora-pinkLight text-mizora-pink hover:bg-mizora-pink hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-mizora-greenLight text-mizora-green hover:bg-mizora-green hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-sm text-gray-400">
+                &copy; 2026 Mizora Food Delivery. Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sidebar Keranjang Belanja (Slide-over) -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header Keranjang -->
+        <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-mizora-greenLight/50">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-mizora-green text-xl"></i>
+                <h3 class="font-display font-bold text-lg text-gray-900">Keranjang Saya</h3>
+            </div>
+            <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-white text-gray-500 hover:text-mizora-pink flex items-center justify-center shadow-sm transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Daftar Item Keranjang -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Diisi dinamis oleh JS -->
+        </div>
+
+        <!-- Footer / Ringkasan Total -->
+        <div class="p-5 border-t border-gray-100 bg-gray-50 space-y-4">
+            <div class="flex justify-between text-sm text-gray-600">
+                <span>Subtotal</span>
+                <span id="cart-subtotal" class="font-semibold">Rp0</span>
+            </div>
+            <div class="flex justify-between text-sm text-gray-600">
+                <span>Ongkos Kirim</span>
+                <span class="font-semibold text-mizora-green">Gratis</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-gray-900 pt-2 border-t border-gray-200">
+                <span>Total Bayar</span>
+                <span id="cart-total" class="text-mizora-pinkDark text-lg">Rp0</span>
+            </div>
+            <button onclick="checkout()" class="w-full py-3.5 rounded-xl bg-mizora-green hover:bg-mizora-greenDark text-white font-bold shadow-lg shadow-emerald-200 transition-all active:scale-95">
+                Pesan Sekarang
+            </button>
+        </div>
+    </aside>
+
+    <!-- Notifikasi Toast (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-[60] bg-gray-900 text-white px-6 py-3 rounded-full shadow-xl flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-mizora-green"></i>
+        <span id="toast-message" class="text-sm font-medium">Pesan notifikasi</span>
+    </div>
+
+    <!-- JavaScript Logika Aplikasi -->
+    <script>
+        // Data Menu Mizora
+        const menuData = [
+            {
+                id: 1,
+                name: 'Matcha Berry Bowl',
+                category: 'makanan',
+                price: 38000,
+                rating: 4.9,
+                badge: 'Terlaris',
+                img: 'https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 2,
+                name: 'Salmon Poke Fresh',
+                category: 'makanan',
+                price: 52000,
+                rating: 4.8,
+                badge: 'Favorit',
+                img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 3,
+                name: 'Pink Strawberry Milk',
+                category: 'minuman',
+                price: 24000,
+                rating: 4.9,
+                badge: 'Segar',
+                img: 'https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 4,
+                name: 'Avocado Salad Wrap',
+                category: 'makanan',
+                price: 32000,
+                rating: 4.7,
+                badge: 'Sehat',
+                img: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 5,
+                name: 'Iced Matcha Latte',
+                category: 'minuman',
+                price: 26000,
+                rating: 4.8,
+                badge: 'Terlaris',
+                img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 6,
+                name: 'Berry Cheesecake Cup',
+                category: 'dessert',
+                price: 29000,
+                rating: 4.9,
+                badge: 'Manis',
+                img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 7,
+                name: 'Green Smoothie Detox',
+                category: 'minuman',
+                price: 28000,
+                rating: 4.7,
+                badge: 'Sehat',
+                img: 'https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 8,
+                name: 'Mochi Pink Sakura',
+                category: 'dessert',
+                price: 22000,
+                rating: 4.8,
+                badge: 'Baru',
+                img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        let cart = [];
+
+        // Format Rupiah
+        function formatRupiah(number) {
+            return 'Rp' + number.toLocaleString('id-ID');
+        }
+
+        // Menampilkan Notifikasi Toast
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-mizora-pink' 
+                : 'fa-solid fa-circle-check text-mizora-green';
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 2500);
+        }
+
+        // Render Daftar Menu
+        function renderMenu(category = 'semua') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'semua' 
+                ? menuData 
+                : menuData.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-emerald-200 transition-all duration-300 overflow-hidden flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-gray-100">
+                        <img src="${item.img}" 
+                             onerror="this.src='https://placehold.co/400x300/ecfdf5/047857?text=${encodeURIComponent(item.name)}'"
+                             alt="${item.name}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${item.category === 'dessert' || item.badge === 'Segar' || item.badge === 'Baru' ? 'bg-mizora-pink text-white' : 'bg-mizora-green text-white'}">
+                            ${item.badge}
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-bold text-gray-800 shadow-sm flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400"></i> ${item.rating}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-gray-900 group-hover:text-mizora-green transition-colors">${item.name}</h3>
+                            <p class="text-xs text-gray-400 capitalize mt-0.5">${item.category}</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-50">
+                            <span class="font-display font-extrabold text-lg text-mizora-pinkDark">${formatRupiah(item.price)}</span>
+                            <button onclick="addToCart(${item.id})" class="w-10 h-10 rounded-full bg-mizora-greenLight hover:bg-mizora-green text-mizora-green hover:text-white flex items-center justify-center transition-colors shadow-sm" title="Tambah ke Keranjang">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Kategori
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-mizora-green text-white shadow-md shadow-emerald-200';
+                } else {
+                    btn.className = 'cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-gray-100 text-gray-600 hover:bg-mizora-pinkLight hover:text-mizora-pinkDark';
+                }
+            });
+            renderMenu(category);
+        }
+
+        // Tambah ke Keranjang
+        function addToCart(id) {
+            const product = menuData.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} ditambahkan ke keranjang!`);
+        }
+
+        // Ubah Jumlah Item
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        // Update Tampilan Keranjang
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const itemsContainer = document.getElementById('cart-items');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            subtotalEl.textContent = formatRupiah(totalPrice);
+            totalEl.textContent = formatRupiah(totalPrice);
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-gray-400 py-12">
+                        <div class="w-20 h-20 rounded-full bg-mizora-pinkLight text-mizora-pink flex items-center justify-center text-3xl mb-4">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <p class="font-semibold text-gray-600">Keranjang masih kosong</p>
+                        <p class="text-sm mt-1">Yuk pilih makanan favoritmu di Mizora!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-gray-50 border border-gray-100">
+                    <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm text-gray-900 truncate">${item.name}</h4>
+                        <p class="text-mizora-pinkDark font-bold text-sm">${formatRupiah(item.price)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white px-2 py-1 rounded-full border border-gray-200 shadow-sm">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-full hover:bg-mizora-pinkLight text-gray-600 hover:text-mizora-pink flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-full hover:bg-mizora-greenLight text-gray-600 hover:text-mizora-green flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Buka / Tutup Sidebar Keranjang
+        function toggleCart() {
+            const overlay = document.getElementById('cart-overlay');
+            const sidebar = document.getElementById('cart-sidebar');
+            const isOpen = !sidebar.classList.contains('translate-x-full');
+
+            if (isOpen) {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            }
+        }
+
+        // Salin Kode Promo
+        function copyPromo() {
+            const code = document.getElementById('promo-code').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Kode promo MIZORA25 berhasil disalin!');
+        }
+
+        // Simulasi Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Keranjang Anda masih kosong!', true);
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            toggleCart();
+            showToast('Pesanan berhasil dibuat! Makanan sedang disiapkan.');
+        }
+
+        // Inisialisasi awal saat halaman dimuat
+        window.onload = function() {
+            renderMenu('semua');
+            updateCartUI();
+        };
+    </script>
+</body>
+</html>
+```
